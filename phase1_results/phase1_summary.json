@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "universe": "nifty100",
+  "k": 5,
+  "hold": 5,
+  "n_pick": 10,
+  "capital": 2000000.0,
+  "train_end": "2023-12-31",
+  "null_draws": 100,
+  "reps": 2000
+ },
+ "gates": {
+  "G1_residual_ic": {
+   "PASS": false,
+   "ic": 0.0074975087713859846,
+   "t": 0.7522300752386953,
+   "bar": 2.0
+  },
+  "G4_margin": {
+   "PASS": false,
+   "gross_bps_per_trip": 5.247455891939904,
+   "cost_bps": 32.991519999999994,
+   "bar_x": 2.0
+  },
+  "G2_hedged_net": {
+   "PASS": false,
+   "net_ann_%": -8.261839919945063,
+   "net_sharpe": -0.6386860490338309,
+   "bar_sharpe": 0.3
+  },
+  "G3_random_null": {
+   "PASS": true,
+   "signal_sharpe": -0.6386860490338309,
+   "null_p95": -0.8391444022859941,
+   "signal_percentile": 99.0,
+   "null_mean": -1.312672912301709
+  }
+ },
+ "cost": {
+  "round_trip_bps": 32.991519999999994,
+  "turns_per_year": 50.4,
+  "annual_drag_%": 16.627726079999995,
+  "position_value": 200000.0
+ },
+ "robustness_median_sharpe": -0.5193880048327634,
+ "ALL_GATES_PASS": false
+}

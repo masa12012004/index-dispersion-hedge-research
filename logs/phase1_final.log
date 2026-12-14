@@ -1,0 +1,80 @@
+==============================================================================
+PHASE 1  universe=nifty100  96 names  2016-11-09 -> 2026-11-06   k=5 hold=5 n_pick=10
+          capital = Rs 2,000,000
+          [!] 4 listed names had no usable file: ENRIN, TATACAP, TMCV, VAML
+==============================================================================
+
+### beta: 252-day rolling, LAGGED one day, clipped to (0.2, 2.5)
+
+### COST GATE — stated before any return is computed
+
+    capital Rs 100,000     position Rs 10,000    round trip =   47.6 bps  (DP alone  15.3 bps)
+    capital Rs 500,000     position Rs 50,000    round trip =   35.3 bps  (DP alone   3.1 bps)
+    capital Rs 2,000,000   position Rs 200,000   round trip =   33.0 bps  (DP alone   0.8 bps)
+    capital Rs 10,000,000  position Rs 1,000,000 round trip =   32.4 bps  (DP alone   0.2 bps)
+
+    at hold=5: 50.4 round trips/yr  ->  annual cost drag = 16.63% of book
+    the signal must clear 33.0 bps GROSS per 5-day holding period
+
+### GATE 1 — residual IC, out of sample, moving-block bootstrap
+
+    TRAIN raw       n=1764  IC=+0.0188  t(block)=+3.17
+    TRAIN residual  n=1517  IC=+0.0159  t(block)=+2.40
+    TEST  raw       n= 703  IC=+0.0135  t(block)=+1.35
+    TEST  residual  n= 703  IC=+0.0075  t(block)=+0.75
+
+    GATE 1: FAIL  (|t|=0.75 vs bar 2.0)
+
+### Books — gross and NET of the cost model above
+
+    mean hedge beta on the long basket = 1.195
+
+block     book  gross_ann_%  net_ann_%  net_vol_%  net_sharpe  net_max_dd_%  cost_drag_%  n_days
+TRAIN       LS        -1.46     -15.80       9.14       -1.73        -68.36        14.34    1770
+TRAIN   HEDGED        11.67      -5.88      14.96       -0.39        -54.93        17.55    1770
+TRAIN LONGONLY        26.76      12.23      23.93        0.51        -59.06        14.54    1770
+TRAIN    INDEX        15.76      15.76      15.47        1.02        -36.34         0.00    1770
+ TEST       LS         2.64     -11.95       8.14       -1.47        -30.89        14.59     708
+ TEST   HEDGED         9.58      -8.26      12.94       -0.64        -31.67        17.84     708
+ TEST LONGONLY        20.71       5.89      19.60        0.30        -26.65        14.82     708
+ TEST    INDEX         6.83       6.83      12.37        0.55        -15.23         0.00     708
+
+### GATE 4 — margin of safety on the gross edge
+
+    gross LS edge per round trip = 5.2 bps   |   round-trip cost = 33.0 bps
+    ratio = 0.16x   (bar = 2.0x)
+    GATE 4: FAIL
+
+### GATE 2 — the implementable hedged book, net of costs (TEST)
+
+    net annual return = -8.26%   net Sharpe = -0.64   (bars: >0%, >0.30)
+    GATE 2: FAIL
+
+### GATE 3 — random-basket null, 100 draws, same turnover and costs
+
+    null hedged Sharpe: mean=-1.313  sd=0.274  p50=-1.341  p95=-0.839  max=-0.540
+    signal Sharpe -0.639 sits at the 99.0th percentile of the null
+    GATE 3: PASS
+
+### Robustness — k x hold grid, TEST block, net hedged Sharpe
+    (reported for honesty; the pre-registered spec is k=5 hold=5
+     and is NOT re-chosen from this table)
+
+hold    2     5     10
+k                     
+2    -1.91 -0.79 -0.10
+3    -1.42 -0.72 -0.20
+5    -1.46 -0.64 -0.16
+10   -1.09 -0.52 -0.05
+21   -0.47 +0.00 +0.10
+
+    median net Sharpe across all 15 cells = -0.519
+
+==============================================================================
+  G1_residual_ic         FAIL
+  G4_margin              FAIL
+  G2_hedged_net          FAIL
+  G3_random_null         PASS
+  PHASE 1 VERDICT: STOP — do not deploy
+==============================================================================
+[*] wrote index-dispersion-hedge-research\phase1_results

@@ -1,0 +1,84 @@
+{
+ "capital": 100000.0,
+ "train_end": "2023-12-31",
+ "gates": {
+  "gate0_affordable": {
+   "PASS": true,
+   "affordable": [
+    "BANKBEES",
+    "NIFTYBEES"
+   ],
+   "detail": [
+    {
+     "instrument": "BANKNIFTY26NOVFUT",
+     "kind": "future",
+     "lot": 30,
+     "level": 58984.6,
+     "min_notional": 1769538.0,
+     "pct_of_capital": 1769.538
+    },
+    {
+     "instrument": "NIFTY26NOVFUT",
+     "kind": "future",
+     "lot": 65,
+     "level": 25005.0,
+     "min_notional": 1625325.0,
+     "pct_of_capital": 1625.325
+    },
+    {
+     "instrument": "BANKBEES",
+     "kind": "etf_short",
+     "lot": 1,
+     "level": 609.37,
+     "min_notional": 609.37,
+     "pct_of_capital": 0.60937
+    },
+    {
+     "instrument": "NIFTYBEES",
+     "kind": "etf_short",
+     "lot": 1,
+     "level": 284.22,
+     "min_notional": 284.22,
+     "pct_of_capital": 0.28422000000000003
+    }
+   ]
+  },
+  "gate1_idio_share": {
+   "PASS": true,
+   "median_idio_share": 0.5398993173003975,
+   "bar": 0.3
+  },
+  "gate2_beta_stability": {
+   "PASS": true,
+   "median_beta_iqr": 0.28117551601360313,
+   "bar": 0.4
+  },
+  "gate3_residual_ic": {
+   "PASS": false,
+   "best_test_signal": "mom_6m",
+   "ic_resid": 0.019693178109019698,
+   "t_resid": 1.3241468877283138,
+   "resid_frac": 1.1435956346927056,
+   "bar": "|t_resid|>2 and |resid_frac|>=0.50"
+  }
+ },
+ "proxy_validation": [
+  {
+   "index": "BANKNIFTY",
+   "proxy": "BANKBEES",
+   "future": "BANKNIFTY26NOVFUT",
+   "n_days": 49,
+   "corr": 0.9893159037962191,
+   "passes_0.95": true
+  },
+  {
+   "index": "NIFTY",
+   "proxy": "NIFTYBEES",
+   "future": "NIFTY26NOVFUT",
+   "n_days": 49,
+   "corr": 0.9874231019483518,
+   "passes_0.95": true
+  }
+ ],
+ "ALL_GATES_PASS": false
+}
